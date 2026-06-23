@@ -40,7 +40,7 @@ class RunShell implements Tool
         $command = trim($request['command']);
 
         if (! $this->isAllowed($command)) {
-            return "Command not allowed. Allowed commands: composer (create-project, require, install), php artisan, git (init, add, commit, push, remote, status, log), cloud CLI, mkdir, ls, cat.";
+            return 'Command not allowed. Allowed commands: composer (create-project, require, install), php artisan, git (init, add, commit, push, remote, status, log), cloud CLI, mkdir, ls, cat.';
         }
 
         $workdir = $request['directory'] ?? '/home/forge/projects';

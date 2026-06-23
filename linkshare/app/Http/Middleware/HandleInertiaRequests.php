@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,32 +41,6 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
-            'notifications' => fn () => $request->user() ? [
-                'unread_count' => $request->user()->unreadNotifications()->count(),
-                'items' => $request->user()
-                    ->notifications()
-                    ->latest()
-                    ->take(10)
-                    ->get()
-                    ->map(fn ($n) => [
-                        'id' => $n->id,
-                        'data' => $n->data,
-                        'read' => ! is_null($n->read_at),
-                        'created_at' => $n->created_at->diffForHumans(),
-                    ]),
-            ] : null,
-            // Résultats de recherche d'utilisateur pour le modal de partage
-            'userSearchResults' => fn () => $request->user() && $request->has('q')
-                ? User::where('id', '!=', $request->user()->id)
-                    ->where(function ($builder) use ($request) {
-                        $q = trim($request->q);
-                        $builder->where('email', $q)
-                            ->orWhere('name', 'LIKE', "%{$q}%");
-                    })
-                    ->select('id', 'name', 'email')
-                    ->limit(8)
-                    ->get()
-                : [],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

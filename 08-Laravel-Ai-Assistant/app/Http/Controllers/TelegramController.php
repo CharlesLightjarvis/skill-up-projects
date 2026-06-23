@@ -46,12 +46,12 @@ class TelegramController extends Controller
             // Send the response
             $this->sendMessage($chatId, (string) $response);
         } catch (Throwable $e) {
-            Log::error('Agent error: ' . $e->getMessage(), ['exception' => $e]);
+            Log::error('Agent error: '.$e->getMessage(), ['exception' => $e]);
 
             $error = match (true) {
                 str_contains($e->getMessage(), 'overloaded') => '⚠️ AI provider is overloaded. Please try again in a moment.',
                 str_contains($e->getMessage(), 'rate') => '⚠️ Rate limit hit. Please wait a moment and try again.',
-                default => '⚠️ Something went wrong: ' . class_basename($e) . ' — ' . $e->getMessage(),
+                default => '⚠️ Something went wrong: '.class_basename($e).' — '.$e->getMessage(),
             };
 
             $this->sendMessage($chatId, $error);
@@ -82,6 +82,6 @@ class TelegramController extends Controller
 
     private function apiUrl(string $method): string
     {
-        return 'https://api.telegram.org/bot' . config('services.telegram.bot_token') . '/' . $method;
+        return 'https://api.telegram.org/bot'.config('services.telegram.bot_token').'/'.$method;
     }
 }

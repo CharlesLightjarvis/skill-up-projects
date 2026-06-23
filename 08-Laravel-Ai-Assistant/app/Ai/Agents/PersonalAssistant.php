@@ -32,18 +32,18 @@ class PersonalAssistant implements Agent, Conversational, HasTools
         $soul = File::exists($soulPath) ? trim(File::get($soulPath)) : '';
 
         if (empty($soul)) {
-            return "You are a new personal assistant that hasn't been set up yet. " .
-                "Ask the user who they are, what they'd like you to help with, and how you should behave. " .
-                "Once you have enough info, use the write_file tool to save their preferences to storage/app/soul.md as a markdown file. " .
-                "Keep it concise and structured.";
+            return "You are a new personal assistant that hasn't been set up yet. ".
+                "Ask the user who they are, what they'd like you to help with, and how you should behave. ".
+                'Once you have enough info, use the write_file tool to save their preferences to storage/app/soul.md as a markdown file. '.
+                'Keep it concise and structured.';
         }
 
-        return $soul . "\n\n## Capabilities\n" .
-            "- You can schedule recurring daily tasks using the schedule_task tool.\n" .
-            "- You can send messages via Telegram using the send_telegram tool.\n" .
-            "- You can run shell commands (composer, artisan, git) using the run_shell tool.\n" .
-            "- You can create GitHub repositories using the create_github_repo tool.\n" .
-            "- You can deploy applications to Laravel Cloud using the deploy_to_cloud tool.";
+        return $soul."\n\n## Capabilities\n".
+            "- You can schedule recurring daily tasks using the schedule_task tool.\n".
+            "- You can send messages via Telegram using the send_telegram tool.\n".
+            "- You can run shell commands (composer, artisan, git) using the run_shell tool.\n".
+            "- You can create GitHub repositories using the create_github_repo tool.\n".
+            '- You can deploy applications to Laravel Cloud using the deploy_to_cloud tool.';
     }
 
     /**

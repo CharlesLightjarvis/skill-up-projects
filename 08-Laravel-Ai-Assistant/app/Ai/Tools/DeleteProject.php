@@ -19,7 +19,7 @@ class DeleteProject implements Tool
     public function handle(Request $request): Stringable|string
     {
         $name = $request['name'];
-        $directory = '/home/forge/projects/' . $name;
+        $directory = '/home/forge/projects/'.$name;
         $deleteGithub = $request['delete_github'] ?? false;
         $deleteCloud = $request['delete_cloud'] ?? false;
         $results = [];

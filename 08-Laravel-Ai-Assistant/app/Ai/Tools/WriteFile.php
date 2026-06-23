@@ -18,7 +18,7 @@ class WriteFile implements Tool
     public function handle(Request $request): Stringable|string
     {
         $directory = $request['directory'] ?? base_path();
-        $path = $directory . '/' . ltrim($request['path'], '/');
+        $path = $directory.'/'.ltrim($request['path'], '/');
 
         File::ensureDirectoryExists(dirname($path));
         File::put($path, $request['content']);

@@ -20,6 +20,7 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
@@ -34,29 +35,20 @@ import {
     ChevronRight,
     Heart,
     MoreHorizontal,
-    Pencil,
-    Share2,
+    Plus,
     Trash2,
 } from 'lucide-react';
-import { ShareModal } from './components/share-modal';
-import { User } from '@/types';
 
 type PageProps = {
     collection: Collection;
     links: Paginated<LinkType>;
-    userSearchResults: User[];
 };
 
 export default function ShowCollection() {
-    const {
-        collection,
-        links: paginator,
-        userSearchResults,
-    } = usePage<PageProps>().props;
+    const { collection, links: paginator } = usePage<PageProps>().props;
 
     const [deletingLink, setDeletingLink] = useState<LinkType | null>(null);
     const [deletingCollection, setDeletingCollection] = useState(false);
-    const [sharingCollection, setSharingCollection] = useState(false);
 
     setLayoutProps({
         breadcrumbs: [
@@ -93,10 +85,6 @@ export default function ShowCollection() {
         });
     }
 
-    function shareLink(link: LinkType) {
-        navigator.clipboard.writeText(link.url);
-    }
-
     return (
         <>
             <Head title={collection.name} />
@@ -121,37 +109,41 @@ export default function ShowCollection() {
                         </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                        <Button asChild variant="outline" size="sm">
-                            <Link href={collectionLinks.create.url(collection)}>
-                                <span className="text-base leading-none">
-                                    +
-                                </span>
+                        <Button asChild size="sm">
+                            <Link
+                                href={collectionLinks.create.url(collection)}
+                            >
+                                <Plus className="h-4 w-4" />
                                 Ajouter un lien
                             </Link>
                         </Button>
-                        <Button asChild variant="outline" size="sm">
-                            <Link href={collections.edit.url(collection)}>
-                                <Pencil className="h-4 w-4" />
-                                Modifier
-                            </Link>
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setDeletingCollection(true)}
-                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                        >
-                            <Trash2 className="h-4 w-4" />
-                            Supprimer
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setSharingCollection(true)}
-                        >
-                            <Share2 className="h-4 w-4" />
-                            Partager
-                        </Button>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-8 w-8"
+                                >
+                                    <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem asChild>
+                                    <Link
+                                        href={collections.edit.url(collection)}
+                                    >
+                                        Modifier la collection
+                                    </Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                    className="text-destructive focus:text-destructive"
+                                    onClick={() => setDeletingCollection(true)}
+                                >
+                                    Supprimer la collection
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </div>
                 </div>
 
@@ -217,15 +209,6 @@ export default function ShowCollection() {
                                                     'fill-current',
                                             )}
                                         />
-                                    </Button>
-
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        onClick={() => shareLink(link)}
-                                        className="text-muted-foreground hover:text-foreground"
-                                    >
-                                        <Share2 className="h-4 w-4" />
                                     </Button>
 
                                     <DropdownMenu>
@@ -347,15 +330,6 @@ export default function ShowCollection() {
                     </Pagination>
                 )}
             </div>
-
-            {/* Partage de la collection */}
-            <ShareModal
-                shareable={collection}
-                shareableType="collection"
-                open={sharingCollection}
-                onClose={() => setSharingCollection(false)}
-                userSearchResults={userSearchResults}
-            />
 
             {/* Delete link confirmation */}
             <Dialog

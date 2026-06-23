@@ -19,7 +19,7 @@ class CreateGitHubRepo implements Tool
     {
         $name = $request['name'];
         $description = $request['description'] ?? '';
-        $directory = $request['directory'] ?? '/home/forge/projects/' . $name;
+        $directory = $request['directory'] ?? '/home/forge/projects/'.$name;
         $private = $request['private'] ?? true;
 
         $token = config('services.github.token');
@@ -47,7 +47,7 @@ class CreateGitHubRepo implements Tool
             // Repo might already exist, try to use it
             $repoUrl = "https://{$token}@github.com/{$username}/{$name}.git";
         } elseif (! $response->successful()) {
-            return 'Failed to create repository: ' . $response->json('message', 'Unknown error');
+            return 'Failed to create repository: '.$response->json('message', 'Unknown error');
         } else {
             $cloneUrl = $response->json('clone_url');
             $repoUrl = str_replace('https://', "https://{$token}@", $cloneUrl);

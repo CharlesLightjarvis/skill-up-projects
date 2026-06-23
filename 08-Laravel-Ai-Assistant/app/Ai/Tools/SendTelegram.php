@@ -17,7 +17,7 @@ class SendTelegram implements Tool
 
     public function handle(Request $request): Stringable|string
     {
-        Http::post('https://api.telegram.org/bot' . config('services.telegram.bot_token') . '/sendMessage', [
+        Http::post('https://api.telegram.org/bot'.config('services.telegram.bot_token').'/sendMessage', [
             'chat_id' => config('services.telegram.chat_id'),
             'text' => $request['message'],
             'parse_mode' => 'Markdown',

@@ -52,7 +52,7 @@ class DeployToCloud implements Tool
         ]);
 
         if (! $response->successful()) {
-            return 'Failed to create application: ' . $response->body();
+            return 'Failed to create application: '.$response->body();
         }
 
         $appId = $response->json('data.id');
@@ -80,7 +80,7 @@ class DeployToCloud implements Tool
         $deployResponse = $this->api($token)->post("https://cloud.laravel.com/api/environments/{$envId}/deployments");
 
         if (! $deployResponse->successful()) {
-            return "Application '{$appName}' created. Environment '{$envName}' (ID: {$envId}) ready. But deployment failed: " . $deployResponse->body();
+            return "Application '{$appName}' created. Environment '{$envName}' (ID: {$envId}) ready. But deployment failed: ".$deployResponse->body();
         }
 
         $status = $deployResponse->json('data.attributes.status', 'initiated');
@@ -101,7 +101,7 @@ class DeployToCloud implements Tool
             $envResponse = $this->api($token)->get("https://cloud.laravel.com/api/applications/{$applicationId}/environments");
 
             if (! $envResponse->successful()) {
-                return 'Failed to fetch environments: ' . $envResponse->body();
+                return 'Failed to fetch environments: '.$envResponse->body();
             }
 
             $environments = $envResponse->json('data', []);
@@ -120,7 +120,7 @@ class DeployToCloud implements Tool
         $response = $this->api($token)->post("https://cloud.laravel.com/api/environments/{$environmentId}/deployments");
 
         if (! $response->successful()) {
-            return 'Failed to deploy: ' . $response->body();
+            return 'Failed to deploy: '.$response->body();
         }
 
         $status = $response->json('data.attributes.status', 'initiated');
@@ -146,7 +146,7 @@ class DeployToCloud implements Tool
         $response = $this->api($token)->get("https://cloud.laravel.com/api/environments/{$environmentId}/deployments");
 
         if (! $response->successful()) {
-            return 'Failed to get status: ' . $response->body();
+            return 'Failed to get status: '.$response->body();
         }
 
         $deployments = $response->json('data', []);
@@ -169,7 +169,7 @@ class DeployToCloud implements Tool
         ]);
 
         if (! $response->successful()) {
-            return 'Failed to list applications: ' . $response->body();
+            return 'Failed to list applications: '.$response->body();
         }
 
         $apps = $response->json('data', []);

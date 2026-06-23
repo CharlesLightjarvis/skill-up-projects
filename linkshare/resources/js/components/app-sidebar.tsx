@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Link2, Share2 } from 'lucide-react';
+import { BookOpen, Folder, FolderGit2, LayoutGrid, Link2 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -25,7 +25,7 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Collections',
         href: '/collections',
-        icon: Share2,
+        icon: Folder,
     },
     {
         title: 'Liens',

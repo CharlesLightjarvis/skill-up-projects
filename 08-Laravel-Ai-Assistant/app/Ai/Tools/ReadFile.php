@@ -17,7 +17,7 @@ class ReadFile implements Tool
     public function handle(Request $request): Stringable|string
     {
         $directory = $request['directory'] ?? base_path();
-        $path = $directory . '/' . ltrim($request['path'], '/');
+        $path = $directory.'/'.ltrim($request['path'], '/');
 
         if (! file_exists($path)) {
             return "File not found: {$request['path']}";

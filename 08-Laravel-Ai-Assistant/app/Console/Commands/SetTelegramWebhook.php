@@ -13,17 +13,17 @@ class SetTelegramWebhook extends Command
 
     public function handle(): void
     {
-        $url = $this->argument('url') . '/telegram/webhook';
+        $url = $this->argument('url').'/telegram/webhook';
 
         $response = Http::post(
-            'https://api.telegram.org/bot' . config('services.telegram.bot_token') . '/setWebhook',
+            'https://api.telegram.org/bot'.config('services.telegram.bot_token').'/setWebhook',
             ['url' => $url]
         );
 
         if ($response->json('ok')) {
             $this->info("✅ Webhook set to: {$url}");
         } else {
-            $this->error('Failed: ' . $response->json('description'));
+            $this->error('Failed: '.$response->json('description'));
         }
     }
 }
