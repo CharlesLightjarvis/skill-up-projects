@@ -8,7 +8,7 @@ use Throwable;
 
 class AiOllamaSmoke extends Command
 {
-    protected $signature = 'ai:ollama-smoke 
+    protected $signature = 'ai 
         {prompt=liste les 3 derniers utilisateurs.}';
 
     protected $description = 'Teste Ollama via Laravel AI SDK avec un tool DB users';

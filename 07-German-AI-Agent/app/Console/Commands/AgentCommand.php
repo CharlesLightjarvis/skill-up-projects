@@ -11,7 +11,7 @@ use Laravel\Ai\Audio;
 use Laravel\Ai\Image;
 use Laravel\Ai\Transcription;
 
-#[Signature('app:agent')]
+#[Signature('ai')]
 #[Description('Command description')]
 class AgentCommand extends Command
 {
